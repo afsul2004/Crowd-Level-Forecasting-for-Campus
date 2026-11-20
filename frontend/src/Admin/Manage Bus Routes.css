@@ -1,0 +1,333 @@
+.admin-routes-page {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.admin-routes-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.admin-routes-heading h1 {
+  margin: 0;
+  color: #172554;
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.admin-routes-heading p {
+  margin: 8px 0 0;
+  color: #64748b;
+}
+
+.admin-routes-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.admin-routes-search {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 340px);
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-routes-search input {
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  font-weight: 400;
+}
+
+.admin-routes-search input:focus {
+  border-color: #2563eb;
+  outline: 3px solid rgba(37, 99, 235, 0.15);
+}
+
+.admin-add-bus-button {
+  min-height: 42px;
+  min-width: 180px;
+  padding: 10px 16px;
+  border: 1px solid #1d4ed8;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-add-bus-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.admin-add-bus-button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.25);
+  outline-offset: 2px;
+}
+
+.admin-add-bus-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.admin-add-bus-card {
+  margin-bottom: 24px;
+  padding: 22px;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.admin-add-bus-card h2 {
+  margin: 0 0 18px;
+  color: #172554;
+  font-size: 20px;
+}
+
+.admin-add-bus-card form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-add-bus-card label {
+  display: grid;
+  gap: 7px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-add-bus-card input,
+.admin-add-bus-card textarea,
+.admin-add-bus-card select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  font-weight: 400;
+}
+
+.admin-add-bus-card textarea {
+  resize: vertical;
+}
+
+.admin-add-bus-card input:focus,
+.admin-add-bus-card textarea:focus,
+.admin-add-bus-card select:focus {
+  border-color: #2563eb;
+  outline: 3px solid rgba(37, 99, 235, 0.15);
+}
+
+.admin-add-bus-card .admin-add-bus-stops {
+  grid-column: 1 / -1;
+}
+
+.admin-add-bus-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+.admin-add-bus-success {
+  margin: -8px 0 20px;
+  color: #166534;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-add-bus-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.admin-edit-bus-note {
+  margin: -8px 0 16px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.admin-route-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.admin-route-action-button {
+  min-height: 30px;
+  padding: 5px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1d4ed8;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-route-action-button:hover:not(:disabled) {
+  background: #eff6ff;
+}
+
+.admin-route-action-button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.2);
+  outline-offset: 1px;
+}
+
+.admin-route-action-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.admin-route-delete-button {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.admin-route-delete-button:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.admin-routes-table-card {
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.admin-routes-table-summary {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.admin-routes-table-scroll {
+  overflow-x: auto;
+}
+
+.admin-routes-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-routes-table th,
+.admin-routes-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.admin-routes-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-routes-table td {
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.admin-routes-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-routes-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.admin-routes-table .admin-route-name {
+  min-width: 180px;
+  color: #172554;
+  font-weight: 600;
+}
+
+.admin-route-status {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-route-status.is-active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.admin-route-status.is-maintenance {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.admin-routes-table .admin-routes-message {
+  padding: 28px 20px;
+  color: #64748b;
+  text-align: center;
+}
+
+.admin-routes-table .admin-routes-error {
+  color: #b91c1c;
+}
+
+@media (max-width: 700px) {
+  .admin-routes-page {
+    padding: 22px 14px;
+  }
+
+  .admin-routes-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-routes-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-routes-search {
+    width: 100%;
+  }
+
+  .admin-add-bus-card form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-add-bus-card .admin-add-bus-stops,
+  .admin-add-bus-error,
+  .admin-add-bus-actions {
+    grid-column: auto;
+  }
+}

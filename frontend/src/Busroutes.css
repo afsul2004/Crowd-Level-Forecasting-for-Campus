@@ -1,0 +1,376 @@
+/* ==========================================================================
+   CAMPUS TRANSIT SYSTEM - BUS ROUTES & SCHEDULES (Busroutes.css)
+   Mobile-friendly, responsive bus schedule view with filter pills & search.
+   ========================================================================== */
+
+.Body {
+  width: min(100% - 32px, 1140px);
+  margin: 24px auto 48px;
+  min-height: calc(100vh - 120px);
+  color: var(--transit-slate-900, #0f172a);
+}
+
+.Body > h1 {
+  font-size: clamp(22px, 3.5vw, 28px);
+  font-weight: 800;
+  color: #172554;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.Body > p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   ALLOCATED ROUTE SUMMARY CARD
+   -------------------------------------------------------------------------- */
+.allocated-route-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #2563eb;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  margin-bottom: 24px;
+}
+
+.allocated-route-summary .allocated-route-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #2563eb;
+  margin-bottom: 4px;
+}
+
+.allocated-route-summary h2 {
+  font-size: clamp(18px, 2.8vw, 22px);
+  font-weight: 750;
+  color: #172554;
+  margin-bottom: 4px;
+}
+
+.allocated-route-summary p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 2px 0;
+}
+
+.allocated-route-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.allocated-route-status.maintenance {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.allocated-bus-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 130px;
+  padding: 12px 18px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.allocated-bus-total span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+}
+
+.allocated-bus-total strong {
+  font-size: 30px;
+  font-weight: 800;
+  color: #1d4ed8;
+  line-height: 1.1;
+  margin: 2px 0;
+}
+
+/* --------------------------------------------------------------------------
+   SEARCH & FILTER BAR (TOUCH & MOBILE RESPONSIVE)
+   -------------------------------------------------------------------------- */
+.bus-routes-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  margin-bottom: 20px;
+}
+
+.search-bar {
+  flex: 1 1 260px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1e293b;
+  background: #f8fafc;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.search-bar:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.route-filter-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.route-filter-button {
+  min-height: 38px;
+  padding: 6px 14px;
+  background: #f1f5f9;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.route-filter-button:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.route-filter-button.is-active {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+}
+
+.route-result-count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   SCHEDULE LIST & CARDS
+   -------------------------------------------------------------------------- */
+.bus-routes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bus-routes-list .schedule-item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  row-gap: 6px;
+  align-items: center;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bus-routes-list .schedule-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+  border-color: #cbd5e1;
+}
+
+.bus-routes-list .schedule-clock-icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 10px;
+}
+
+.bus-routes-list .schedule-item-copy {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.bus-routes-list .schedule-item-copy h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+
+.bus-routes-list .schedule-item-copy p {
+  font-size: 12px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.bus-routes-list .departure-time {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  padding: 8px 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 750;
+  color: #1d4ed8;
+  white-space: nowrap;
+}
+
+.bus-routes-list .route-stops {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 12px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.route-page-message {
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  color: #64748b;
+  font-size: 14px;
+  text-align: center;
+}
+
+.route-page-error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN (MOBILE READY)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .allocated-route-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 20px;
+  }
+
+  .allocated-bus-total {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 16px;
+  }
+
+  .allocated-bus-total strong {
+    font-size: 22px;
+  }
+
+  .bus-routes-container {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .search-bar {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .route-filter-label {
+    order: 2;
+  }
+
+  .route-filter-button {
+    order: 3;
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 6px 10px;
+  }
+
+  .route-result-count {
+    order: 4;
+    width: 100%;
+    margin-left: 0;
+    margin-top: 4px;
+    text-align: right;
+  }
+}
+
+@media (max-width: 520px) {
+  .bus-routes-list .schedule-item {
+    grid-template-columns: 36px 1fr;
+    grid-template-rows: auto auto auto;
+    padding: 14px;
+  }
+
+  .bus-routes-list .schedule-clock-icon {
+    grid-column: 1;
+    grid-row: 1;
+    width: 34px;
+    height: 34px;
+  }
+
+  .bus-routes-list .schedule-item-copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .bus-routes-list .route-stops {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 4px;
+  }
+
+  .bus-routes-list .departure-time {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100%;
+    text-align: center;
+    margin-top: 6px;
+  }
+}

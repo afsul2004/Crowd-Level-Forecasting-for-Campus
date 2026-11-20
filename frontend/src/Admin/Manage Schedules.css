@@ -1,0 +1,285 @@
+.admin-schedules-page {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.admin-schedules-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.admin-schedules-heading h1 {
+  margin: 0;
+  color: #172554;
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.admin-schedules-heading p {
+  margin: 8px 0 0;
+  color: #64748b;
+}
+
+.admin-schedules-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.admin-schedules-search {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 340px);
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-schedules-search input {
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  font-weight: 400;
+}
+
+.admin-schedules-search input:focus {
+  border-color: #2563eb;
+  outline: 3px solid rgba(37, 99, 235, 0.15);
+}
+
+.admin-schedules-add-button {
+  min-height: 42px;
+  min-width: 160px;
+  padding: 10px 16px;
+  border: 1px solid #1d4ed8;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-schedules-add-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.admin-schedules-add-button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.25);
+  outline-offset: 2px;
+}
+
+.admin-schedules-add-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.admin-schedules-add-card {
+  margin-bottom: 24px;
+  padding: 22px;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.admin-schedules-add-card h2 {
+  margin: 0 0 18px;
+  color: #172554;
+  font-size: 20px;
+}
+
+.admin-schedules-add-card form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-schedules-add-card label {
+  display: grid;
+  gap: 7px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-schedules-add-card input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  font-weight: 400;
+}
+
+.admin-schedules-add-card input:focus {
+  border-color: #2563eb;
+  outline: 3px solid rgba(37, 99, 235, 0.15);
+}
+
+.admin-schedules-form-error,
+.admin-schedules-form-actions {
+  grid-column: 1 / -1;
+}
+
+.admin-schedules-form-error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+.admin-schedules-form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.admin-schedules-success {
+  margin: -8px 0 20px;
+  color: #166534;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-schedules-table-card {
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.admin-schedules-summary {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.admin-schedules-table-scroll {
+  overflow-x: auto;
+}
+
+.admin-schedules-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-schedules-table th,
+.admin-schedules-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.admin-schedules-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-schedules-table td {
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.admin-schedules-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-schedules-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.admin-schedules-table .admin-schedule-route {
+  color: #172554;
+  font-weight: 600;
+}
+
+.admin-schedule-delete-button {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #b91c1c;
+  cursor: pointer;
+}
+
+.admin-schedule-delete-button:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.admin-schedule-delete-button:focus-visible {
+  outline: 3px solid rgba(185, 28, 28, 0.2);
+  outline-offset: 2px;
+}
+
+.admin-schedule-delete-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.admin-schedule-deleting {
+  margin-left: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.admin-schedules-table .admin-schedules-message {
+  padding: 28px 20px;
+  color: #64748b;
+  text-align: center;
+}
+
+.admin-schedules-table .admin-schedules-error {
+  color: #b91c1c;
+}
+
+@media (max-width: 700px) {
+  .admin-schedules-page {
+    padding: 22px 14px;
+  }
+
+  .admin-schedules-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-schedules-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-schedules-search {
+    width: 100%;
+  }
+
+  .admin-schedules-add-card form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-schedules-form-error,
+  .admin-schedules-form-actions {
+    grid-column: auto;
+  }
+}

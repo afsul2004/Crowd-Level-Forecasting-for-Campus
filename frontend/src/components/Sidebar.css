@@ -1,0 +1,455 @@
+/* ==========================================================================
+   CAMPUS TRANSIT SYSTEM - UNIFIED SIDEBAR COMPONENT (Sidebar.css)
+   Exact match to institutional dark navy transit UI with active chevron pill
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SIDEBAR BACKDROP (MOBILE ONLY)
+   -------------------------------------------------------------------------- */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 19, 41, 0.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 9990;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.sidebar-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   2. SIDEBAR CONTAINER
+   -------------------------------------------------------------------------- */
+.sidebar-container {
+  background: linear-gradient(180deg, #0d1733 0%, #0b1329 100%);
+  color: #ffffff;
+  width: 270px;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 24px 18px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.25);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.sidebar-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   3. BRANDING HEADER
+   -------------------------------------------------------------------------- */
+.sidebar-brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 4px 16px 4px;
+}
+
+.sidebar-brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-brand-badge.is-admin {
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 50%, #dc2626 100%);
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+}
+
+.sidebar-brand-badge.is-student {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #1d4ed8 100%);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.sidebar-brand-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sidebar-brand-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-brand-subtitle {
+  margin: 3px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sidebar-brand-subtitle.is-admin {
+  color: #f87171;
+}
+
+.sidebar-brand-subtitle.is-student {
+  color: #60a5fa;
+}
+
+/* --------------------------------------------------------------------------
+   4. USER PROFILE CARD
+   -------------------------------------------------------------------------- */
+.sidebar-user-block {
+  padding: 12px 14px;
+  margin: 10px 0 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+}
+
+.sidebar-user-name {
+  margin: 0;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-user-email {
+  margin: 3px 0 0;
+  color: #94a3b8;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-bottom: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   5. NAVIGATION LIST
+   -------------------------------------------------------------------------- */
+.sidebar-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.sidebar-nav-item {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  user-select: none;
+}
+
+.sidebar-nav-icon {
+  flex-shrink: 0;
+  color: #94a3b8;
+  transition: color 0.16s ease;
+}
+
+.sidebar-nav-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-nav-chevron {
+  flex-shrink: 0;
+  color: #ffffff;
+  margin-left: auto;
+}
+
+/* Hover State */
+.sidebar-nav-item:hover,
+.sidebar-nav-item:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+.sidebar-nav-item:hover .sidebar-nav-icon,
+.sidebar-nav-item:focus-visible .sidebar-nav-icon {
+  color: #ffffff;
+}
+
+/* Active State (Screenshot royal blue pill) */
+.sidebar-nav-item.is-active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  border-color: #2563eb !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.sidebar-nav-item.is-active .sidebar-nav-icon {
+  color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. BOTTOM DOCKED ACTIONS
+   -------------------------------------------------------------------------- */
+.sidebar-bottom-actions {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-action-btn {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  user-select: none;
+}
+
+/* Switch View button */
+.sidebar-action-btn.switch-view-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+}
+
+.sidebar-action-btn.switch-view-btn:hover,
+.sidebar-action-btn.switch-view-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  outline: none;
+}
+
+/* Sign out button */
+.sidebar-action-btn.sign-out-btn {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #f87171;
+}
+
+.sidebar-action-btn.sign-out-btn:hover,
+.sidebar-action-btn.sign-out-btn:focus-visible {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   7. SHARED TOP HEADER STANDARDIZATION (STUDENT & ADMIN HORIZONTAL ALIGNMENT)
+   -------------------------------------------------------------------------- */
+#header,
+.admin-overview-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  min-height: 70px;
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #172554 0%, #1e3a8a 50%, #2563eb 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+  box-sizing: border-box;
+}
+
+#header .header-intro,
+.admin-overview-header .header-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+#header .header-brand,
+.admin-overview-header .header-brand {
+  margin: 0;
+  color: #ffffff;
+  font-size: 18px !important;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#header .current-date,
+.admin-overview-header .current-date {
+  display: inline-block;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 500;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  #header .current-date,
+  .admin-overview-header .current-date {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. RESPONSIVE BEHAVIOR (DOCKED ON DESKTOP, DRAWER ON MOBILE)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .menu-toggle {
+    display: none !important;
+  }
+
+  .sidebar-backdrop {
+    display: none !important;
+  }
+
+  .sidebar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 270px;
+    z-index: 1000;
+    transform: none !important;
+    visibility: visible !important;
+  }
+
+  #header,
+  .admin-overview-header {
+    margin-left: 270px !important;
+    width: calc(100% - 270px) !important;
+    box-sizing: border-box;
+  }
+
+  .admin-overview-page,
+  .admin-routes-page,
+  .admin-schedules-page,
+  .passenger-records-page,
+  .admin-analytics-page,
+  .admin-reports-page,
+  .admin-users-page,
+  .dashboard-content,
+  .Body,
+  .body,
+  .profile-page-wrapper,
+  .crowd-prediction-page,
+  .prediction-history-page,
+  .live-tracking-page {
+    margin-left: 270px !important;
+    width: calc(100% - 270px) !important;
+    max-width: calc(100% - 270px) !important;
+    box-sizing: border-box;
+    padding-left: clamp(20px, 3vw, 40px);
+    padding-right: clamp(20px, 3vw, 40px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .menu-toggle {
+    display: flex !important;
+  }
+
+  .sidebar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 9999;
+    width: min(290px, 84vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.26s ease;
+  }
+
+  .sidebar-container.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  #header,
+  .admin-overview-header,
+  .admin-overview-page,
+  .admin-routes-page,
+  .admin-schedules-page,
+  .passenger-records-page,
+  .admin-analytics-page,
+  .admin-reports-page,
+  .admin-users-page,
+  .dashboard-content,
+  .Body,
+  .body,
+  .profile-page-wrapper,
+  .crowd-prediction-page,
+  .prediction-history-page,
+  .live-tracking-page {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
