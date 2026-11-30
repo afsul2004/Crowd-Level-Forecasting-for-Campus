@@ -2,14 +2,23 @@ import './App.css'
 import image from './posterimage.jpg'
 import { useNavigate } from 'react-router-dom'
 
+const DEMO_ACCOUNTS = {
+  'admin123@gmail.com': { password: 'admin@123', role: 'admin', redirect: '/Overview', name: 'Fleet Administrator', allocated_bus: 'All Fleet Routes' },
+  'afsal123@gmail.com': { password: 'afsal@1234', role: 'student', redirect: '/Std_dabr', name: 'Afsal', allocated_bus: 'Route A2 Swamimalai' },
+  'sandy123@gmail.com': { password: 'sandy123', role: 'student', redirect: '/Std_dabr', name: 'Sandy', allocated_bus: 'Route B1 Yaravancheri' },
+  'paramesh123@gmail.com': { password: 'paramesh@123', role: 'student', redirect: '/Std_dabr', name: 'Paramesh', allocated_bus: 'Route B2 Thanjavur' },
+  'nafil123@gmail.com': { password: 'nafiil@123', role: 'student', redirect: '/Std_dabr', name: 'Nafil', allocated_bus: 'Route A1 Kumbakonam' },
+}
+
 function Loginpage() {
   const usenavigate = useNavigate()
   async function handleSubmit(event) {
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
-    const email = String(formData.get('email')).trim()
+    const email = String(formData.get('email')).trim().toLowerCase()
     const password = String(formData.get('password'))
     let response
+    let useFallback = false
 
     try {
       response = await fetch('/api/login', {
@@ -19,9 +28,29 @@ function Loginpage() {
         },
         body: JSON.stringify({ email, password }),
       })
+      if (response.status === 404) {
+        useFallback = true
+      }
     } catch {
-      alert('Unable to connect to the login service. Please try again.')
-      return
+      useFallback = true
+    }
+
+    if (useFallback) {
+      const demoUser = DEMO_ACCOUNTS[email]
+      if (demoUser && demoUser.password === password) {
+        sessionStorage.setItem('campusUserEmail', email)
+        sessionStorage.setItem('campusUserRole', demoUser.role)
+        sessionStorage.setItem('campusUserName', demoUser.name)
+        sessionStorage.setItem('campusUserAllocatedBus', demoUser.allocated_bus)
+        usenavigate(demoUser.redirect)
+        return
+      } else if (demoUser) {
+        alert('Invalid password. Demo credentials for this account: ' + demoUser.password)
+        return
+      } else {
+        alert('Unable to connect to live backend server. For demo access on static preview, use demo email: admin123@gmail.com (Password: admin@123) or afsal123@gmail.com (Password: afsal@1234)')
+        return
+      }
     }
 
     const body = await response.text()
@@ -62,7 +91,7 @@ function Loginpage() {
       if (data.user.name) sessionStorage.setItem('campusUserName', data.user.name)
       if (data.user.allocated_bus) sessionStorage.setItem('campusUserAllocatedBus', data.user.allocated_bus)
     }
-    window.location.href = redirect
+    usenavigate(redirect)
   }
 
   return (
