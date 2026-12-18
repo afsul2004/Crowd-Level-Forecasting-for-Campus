@@ -32,6 +32,8 @@ jobs:
           npm install
 
       - name: Build frontend
+        env:
+          VITE_API_BASE_URL: https://campus-crowd-backend.vercel.app
         run: |
           cd frontend
           npm run build

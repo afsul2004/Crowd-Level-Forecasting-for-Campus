@@ -5,7 +5,7 @@ import pymysql
 import hashlib
 import hmac
 import secrets
-from typing import Optional, Tuple, Any, List
+from typing import Optional, Tuple, Any, List, Dict
 
 def generate_password_token(password: str, salt: Optional[str] = None) -> str:
     """Generate a secure salted cryptographic token string for passwords."""
