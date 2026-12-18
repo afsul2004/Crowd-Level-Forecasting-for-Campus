@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './App.css'
 import image from './posterimage.jpg'
+import { apiUrl } from './api'
 
 function getApiErrorMessage(detail) {
   if (typeof detail === 'string') return detail
@@ -70,7 +71,7 @@ function ForgetPass() {
     try {
       let response
       try {
-        response = await fetch('/api/forgetpass', {
+        response = await fetch(apiUrl('/api/forgetpass'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
@@ -78,14 +79,17 @@ function ForgetPass() {
 
         // If POST returns 405 Method Not Allowed, fallback to PUT
         if (response.status === 405) {
-          response = await fetch('/api/forgetpass', {
+          response = await fetch(apiUrl('/api/forgetpass'), {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
           })
         }
       } catch {
-        // Fallback directly to FastAPI url http://127.0.0.1:8000/forgetpass
+        // Fallback directly to FastAPI url http://127.0.0.1:8000/forgetpass when running locally
+        if (import.meta.env.VITE_API_BASE_URL) {
+          throw new Error('Unable to connect to the password reset service. Please try again.')
+        }
         response = await fetch('http://127.0.0.1:8000/forgetpass', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

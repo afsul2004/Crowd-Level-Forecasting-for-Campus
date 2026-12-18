@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './App.css'
 import image from './posterimage.jpg'
+import { apiUrl } from './api'
 
 function getApiErrorMessage(detail) {
   if (typeof detail === 'string') return detail
@@ -46,7 +47,7 @@ function Createacc() {
 
     async function loadRoutes() {
       try {
-        const response = await fetch('/api/Busroot', { signal: controller.signal })
+        const response = await fetch(apiUrl('/api/Busroot'), { signal: controller.signal })
         const data = await readApiResponse(response, 'Unable to load bus routes')
 
         if (!Array.isArray(data) || data.some((route) => !Array.isArray(route) || route.length < 2)) {
@@ -94,7 +95,7 @@ function Createacc() {
     }
 
     try {
-      const response = await fetch('/api/create', {
+      const response = await fetch(apiUrl('/api/create'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(account),

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BusFront, Calendar, Clock3, Plus, Search, ShieldCheck } from 'lucide-react'
 import Sidebar from '../components/Sidebar'
+import { apiUrl } from '../api'
 import './Overview.css'
 import './Passenger Records.css'
 
@@ -64,7 +65,7 @@ function PassengerRecords() {
 
         async function loadObservations() {
             try {
-                const response = await fetch('/api/passenger-records', { signal: controller.signal })
+                const response = await fetch(apiUrl('/api/passenger-records'), { signal: controller.signal })
                 if (response.ok) {
                     const data = await response.json()
                     if (Array.isArray(data) && data.length) {

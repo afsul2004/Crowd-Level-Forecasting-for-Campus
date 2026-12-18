@@ -14,6 +14,7 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import Sidebar from '../components/Sidebar'
+import { apiUrl } from '../api'
 import './Overview.css'
 import './Crowd Analytics.css'
 
@@ -42,7 +43,7 @@ function CrowdAnalytics() {
   const fetchAnalytics = async () => {
     setIsLoading(true)
     try {
-      const res = await fetch('/api/crowd-analytics')
+      const res = await fetch(apiUrl('/api/crowd-analytics'))
       if (res.ok) {
         const data = await res.json()
         setAnalyticsData(data)

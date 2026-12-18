@@ -25,6 +25,7 @@ import {
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import Sidebar from './components/Sidebar'
+import { apiUrl } from './api'
 import './LiveTracking.css'
 
 // Fix default Leaflet icon paths
@@ -242,7 +243,7 @@ export default function LiveTracking({ forceRole }) {
       const queryParam = (isStudentView && routeName)
         ? `route_name=${encodeURIComponent(routeName)}`
         : `bus_id=${busId}`
-      const res = await fetch(`/api/tracking/bus-live?${queryParam}`)
+      const res = await fetch(apiUrl(`/api/tracking/bus-live?${queryParam}`))
       if (!res.ok) return
       const data = await res.json()
       setBusData(data)
@@ -260,7 +261,7 @@ export default function LiveTracking({ forceRole }) {
 
     async function loadStudentBus() {
       try {
-        const res = await fetch('/api/checkuser')
+        const res = await fetch(apiUrl('/api/checkuser'))
         if (res.ok) {
           const data = await res.json()
           if (Array.isArray(data)) {
@@ -480,7 +481,7 @@ export default function LiveTracking({ forceRole }) {
   // Sync Student GPS with FastAPI Backend
   const syncStudentGPS = async (lat, lng, accuracy, speed, confirmed) => {
     try {
-      const res = await fetch('/api/tracking/student-gps', {
+      const res = await fetch(apiUrl('/api/tracking/student-gps'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -636,7 +637,7 @@ export default function LiveTracking({ forceRole }) {
   // Advance Bus along route
   const handleAdvanceBus = async () => {
     try {
-      const res = await fetch('/api/tracking/advance-bus', {
+      const res = await fetch(apiUrl('/api/tracking/advance-bus'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ bus_id: selectedBusId }),
@@ -652,7 +653,7 @@ export default function LiveTracking({ forceRole }) {
   // Boarding Confirmation
   const handleConfirmBoarding = async (eventType = 'BOARD') => {
     try {
-      const res = await fetch('/api/tracking/confirm-boarding', {
+      const res = await fetch(apiUrl('/api/tracking/confirm-boarding'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

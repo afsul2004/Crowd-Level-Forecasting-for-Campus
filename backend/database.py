@@ -1,4 +1,5 @@
 import os
+import shutil
 import sqlite3
 import pymysql
 import hashlib
@@ -57,8 +58,18 @@ DB_PASSWORD = os.getenv("DB_PASSWORD", "")
 DB_NAME = os.getenv("DB_NAME", "crowdlvl")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SQLITE_DB_PATH = os.path.join(BASE_DIR, "crowdlvl.db")
+BUNDLED_SQLITE_DB_PATH = os.path.join(BASE_DIR, "crowdlvl.db")
 SQL_DUMP_PATH = os.path.join(BASE_DIR, "crowdlvl.sql")
+
+if os.getenv("VERCEL") or not os.access(BASE_DIR, os.W_OK):
+    SQLITE_DB_PATH = "/tmp/crowdlvl.db"
+    if not os.path.exists(SQLITE_DB_PATH) and os.path.exists(BUNDLED_SQLITE_DB_PATH):
+        try:
+            shutil.copy2(BUNDLED_SQLITE_DB_PATH, SQLITE_DB_PATH)
+        except Exception as copy_err:
+            print(f"[Database] Could not copy bundled SQLite DB to /tmp: {copy_err}")
+else:
+    SQLITE_DB_PATH = BUNDLED_SQLITE_DB_PATH
 
 _db_mode = None  # "mysql" or "sqlite"
 
@@ -67,6 +78,11 @@ def get_db_mode() -> str:
     global _db_mode
     if _db_mode is not None:
         return _db_mode
+
+    if os.getenv("VERCEL") and DB_HOST in ("127.0.0.1", "localhost"):
+        _db_mode = "sqlite"
+        print(f"[Database] Serverless environment detected without external DB_HOST. Using SQLite at '{SQLITE_DB_PATH}'.")
+        return "sqlite"
 
     # Test MySQL connection
     try:

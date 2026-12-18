@@ -12,6 +12,7 @@ import {
   AlertCircle,
 } from 'lucide-react'
 import Sidebar from './components/Sidebar'
+import { apiUrl } from './api'
 import './Crowdprediction.css'
 
 // Time parsing & normalization utilities
@@ -107,8 +108,8 @@ function Crowdprediction() {
     async function loadRoutesAndSchedules() {
       try {
         const [rRes, sRes] = await Promise.all([
-          fetch('/api/Busroot'),
-          fetch('/api/busschedule'),
+          fetch(apiUrl('/api/Busroot')),
+          fetch(apiUrl('/api/busschedule')),
         ])
 
         if (rRes.ok) {
@@ -210,7 +211,7 @@ function Crowdprediction() {
     setIsPredicting(true)
 
     try {
-      const res = await fetch('/api/predict-crowd', {
+      const res = await fetch(apiUrl('/api/predict-crowd'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

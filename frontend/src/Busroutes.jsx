@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Clock3, User, Bus } from 'lucide-react'
 import Sidebar from './components/Sidebar'
+import { apiUrl } from './api'
 import './Busroutes.css'
 
 function ScheduleItem({ route, days, capacity, departure, stopping }) {
@@ -67,7 +68,7 @@ function Busroutes() {
                 // 1. Try to load user allocated route
                 if (userEmail) {
                     try {
-                        const response = await fetch('/api/checkuser', { signal: controller.signal })
+                        const response = await fetch(apiUrl('/api/checkuser'), { signal: controller.signal })
                         if (response.ok) {
                             const data = await response.json()
                             if (Array.isArray(data)) {
@@ -101,8 +102,8 @@ function Busroutes() {
 
                 // 2. Load all campus schedules and routes for comprehensive overview
                 const [rRes, sRes] = await Promise.all([
-                    fetch('/api/Busroot', { signal: controller.signal }),
-                    fetch('/api/busschedule', { signal: controller.signal }),
+                    fetch(apiUrl('/api/Busroot'), { signal: controller.signal }),
+                    fetch(apiUrl('/api/busschedule'), { signal: controller.signal }),
                 ])
 
                 if (rRes.ok && sRes.ok) {

@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CalendarDays, Clock3, User, Sparkles, ArrowRight } from 'lucide-react'
 import Sidebar from './components/Sidebar'
+import { apiUrl } from './api'
 import './Std_dabr.css'
 import './Busroutes.css'
 import './Crowdprediction.css'
@@ -49,8 +50,8 @@ function Predictionhistory() {
         setIsLoading(true)
         setError('')
         const url = userEmail
-          ? `/api/predictions?email=${encodeURIComponent(userEmail)}`
-          : '/api/predictions'
+          ? apiUrl(`/api/predictions?email=${encodeURIComponent(userEmail)}`)
+          : apiUrl('/api/predictions')
         const res = await fetch(url)
         if (res.ok) {
           const data = await res.json()

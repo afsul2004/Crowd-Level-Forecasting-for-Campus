@@ -11,6 +11,7 @@ import {
   Clock,
 } from 'lucide-react'
 import Sidebar from '../components/Sidebar'
+import { apiUrl } from '../api'
 import './Overview.css'
 import './Prediction Reports.css'
 
@@ -39,7 +40,7 @@ function PredictionReports() {
   const fetchReports = async () => {
     setIsLoading(true)
     try {
-      const res = await fetch('/api/predictions')
+      const res = await fetch(apiUrl('/api/predictions'))
       if (res.ok) {
         const data = await res.json()
         if (Array.isArray(data)) {
@@ -63,7 +64,7 @@ function PredictionReports() {
       return
     }
     try {
-      const res = await fetch(`/api/predictions/${predId}`, {
+      const res = await fetch(apiUrl(`/api/predictions/${predId}`), {
         method: 'DELETE',
       })
       if (res.ok) {

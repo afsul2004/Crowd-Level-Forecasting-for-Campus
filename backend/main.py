@@ -18,10 +18,11 @@ app = FastAPI(
     version="2.0.0"
 )
 
-# Enable CORS for all frontend ports
+# Enable CORS for local dev and GitHub Pages frontend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        "https://afsul2004.github.io",
         "http://localhost:5173",
         "http://127.0.0.1:5173",
         "http://localhost:5174",
@@ -32,7 +33,7 @@ app.add_middleware(
         "http://127.0.0.1:3000",
         "*"
     ],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )

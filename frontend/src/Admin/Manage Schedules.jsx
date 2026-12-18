@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import Sidebar from '../components/Sidebar'
+import { apiUrl } from '../api'
 import './Manage Schedules.css'
 
 function getApiErrorMessage(detail) {
@@ -14,7 +15,7 @@ function getApiErrorMessage(detail) {
 }
 
 async function postSchedule(schedule) {
-    const response = await fetch('/api/addbusschedule', {
+    const response = await fetch(apiUrl('/api/addbusschedule'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(schedule),
@@ -34,7 +35,7 @@ async function postSchedule(schedule) {
 }
 
 async function deleteSchedule(id) {
-    const response = await fetch('/api/deletebusschedule', {
+    const response = await fetch(apiUrl('/api/deletebusschedule'), {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id }),
@@ -88,7 +89,7 @@ function ManageSchedules() {
             setError('')
 
             try {
-                const response = await fetch('/api/busschedule', { signal: controller.signal })
+                const response = await fetch(apiUrl('/api/busschedule'), { signal: controller.signal })
                 const body = await response.text()
                 let data
 

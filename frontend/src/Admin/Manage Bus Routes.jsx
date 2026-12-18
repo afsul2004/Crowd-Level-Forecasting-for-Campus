@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Sidebar from '../components/Sidebar'
+import { apiUrl } from '../api'
 import './Manage Bus Routes.css'
 
 function getApiErrorMessage(detail) {
@@ -13,7 +14,7 @@ function getApiErrorMessage(detail) {
 }
 
 async function sendBusData(path, method, bus, failureMessage) {
-    const response = await fetch(path, {
+    const response = await fetch(apiUrl(path), {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(bus),
@@ -72,7 +73,7 @@ function ManageBusRoutes() {
             setError('')
 
             try {
-                const response = await fetch('/api/Busroot', { signal: controller.signal })
+                const response = await fetch(apiUrl('/api/Busroot'), { signal: controller.signal })
                 const body = await response.text()
                 let data
 
@@ -141,7 +142,7 @@ function ManageBusRoutes() {
         }
 
         try {
-            const response = await fetch('/api/addbus', {
+            const response = await fetch(apiUrl('/api/addbus'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(bus),

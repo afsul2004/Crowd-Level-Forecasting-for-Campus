@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Mail, ShieldCheck, User, Check, CheckCircle2, AlertCircle } from 'lucide-react'
 import Sidebar from './components/Sidebar'
+import { apiUrl } from './api'
 import './Myprofile.css'
 
 function Myporfile() {
@@ -56,7 +57,7 @@ function Myporfile() {
                     return
                 }
 
-                const response = await fetch('/api/checkuser', { signal: controller.signal })
+                const response = await fetch(apiUrl('/api/checkuser'), { signal: controller.signal })
                 const body = await response.text()
                 let data
 
@@ -127,7 +128,7 @@ function Myporfile() {
         setSaveSuccess('')
 
         try {
-            const response = await fetch('/api/update-profile', {
+            const response = await fetch(apiUrl('/api/update-profile'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

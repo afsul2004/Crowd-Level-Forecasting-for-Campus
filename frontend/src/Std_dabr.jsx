@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, Bus, CheckCircle2, Clock3, ShieldAlert, Sparkles, User } from 'lucide-react'
 import Sidebar from './components/Sidebar'
+import { apiUrl } from './api'
 import './Std_dabr.css'
 import './Crowdprediction.css'
 import image from './std_dabr.jpg'
@@ -243,7 +244,7 @@ function Std_dabr() {
                     return
                 }
 
-                const response = await fetch('/api/checkuser', { signal: controller.signal })
+                const response = await fetch(apiUrl('/api/checkuser'), { signal: controller.signal })
                 const body = await response.text()
                 let data
 
@@ -325,8 +326,8 @@ function Std_dabr() {
         async function loadPredictions() {
             try {
                 const url = userEmail
-                    ? `/api/predictions?email=${encodeURIComponent(userEmail)}`
-                    : '/api/predictions'
+                    ? apiUrl(`/api/predictions?email=${encodeURIComponent(userEmail)}`)
+                    : apiUrl('/api/predictions')
                 const res = await fetch(url)
                 if (res.ok) {
                     const data = await res.json()
@@ -352,7 +353,7 @@ function Std_dabr() {
         async function loadFleetData() {
             try {
                 // Active routes count
-                const routesRes = await fetch('/api/Busroot')
+                const routesRes = await fetch(apiUrl('/api/Busroot'))
                 if (routesRes.ok) {
                     const rData = await routesRes.json()
                     if (Array.isArray(rData)) {
@@ -365,7 +366,7 @@ function Std_dabr() {
                 }
 
                 // General bus schedules
-                const schedRes = await fetch('/api/busschedule')
+                const schedRes = await fetch(apiUrl('/api/busschedule'))
                 if (schedRes.ok) {
                     const sData = await schedRes.json()
                     if (isMounted && Array.isArray(sData)) {

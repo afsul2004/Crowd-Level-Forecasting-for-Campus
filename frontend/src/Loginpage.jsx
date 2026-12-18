@@ -1,6 +1,7 @@
 import './App.css'
 import image from './posterimage.jpg'
 import { useNavigate } from 'react-router-dom'
+import { apiUrl } from './api'
 
 const DEMO_ACCOUNTS = {
   'admin123@gmail.com': { password: 'admin@123', role: 'admin', redirect: '/Overview', name: 'Fleet Administrator', allocated_bus: 'All Fleet Routes' },
@@ -21,7 +22,7 @@ function Loginpage() {
     let useFallback = false
 
     try {
-      response = await fetch('/api/login', {
+      response = await fetch(apiUrl('/api/login'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

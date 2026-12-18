@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Search, Users } from 'lucide-react'
 import Sidebar from '../components/Sidebar'
+import { apiUrl } from '../api'
 import './User Management.css'
 
 function getApiErrorMessage(detail) {
@@ -122,7 +123,7 @@ function UserManagement() {
             setError('')
 
             try {
-                const response = await fetch('/api/checkuser', { signal: controller.signal })
+                const response = await fetch(apiUrl('/api/checkuser'), { signal: controller.signal })
                 const data = await readApiResponse(response, 'Unable to load users')
                 setUsers(getUsersFromRows(data))
             } catch (loadError) {

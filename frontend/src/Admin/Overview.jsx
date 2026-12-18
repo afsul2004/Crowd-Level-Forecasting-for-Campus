@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AlertTriangle, BusFront, TrendingUp, Users } from 'lucide-react'
 import Sidebar from '../components/Sidebar'
+import { apiUrl } from '../api'
 import './Overview.css'
 
 const routeBreakdown = [
@@ -52,7 +53,7 @@ function Overview() {
       setIsLoading(true)
       try {
         // 1. Bus Routes
-        const rRes = await fetch('/api/Busroot', { signal: controller.signal })
+        const rRes = await fetch(apiUrl('/api/Busroot'), { signal: controller.signal })
         if (rRes.ok) {
           const rData = await rRes.json()
           if (Array.isArray(rData)) {
@@ -66,7 +67,7 @@ function Overview() {
         }
 
         // 2. Ground-truth Passenger Records
-        const pRes = await fetch('/api/passenger-records', { signal: controller.signal })
+        const pRes = await fetch(apiUrl('/api/passenger-records'), { signal: controller.signal })
         if (pRes.ok) {
           const pData = await pRes.json()
           if (Array.isArray(pData)) {
@@ -77,7 +78,7 @@ function Overview() {
         }
 
         // 3. AI Predictions Made by Students
-        const fRes = await fetch('/api/predictions', { signal: controller.signal })
+        const fRes = await fetch(apiUrl('/api/predictions'), { signal: controller.signal })
         if (fRes.ok) {
           const fData = await fRes.json()
           if (Array.isArray(fData)) {
